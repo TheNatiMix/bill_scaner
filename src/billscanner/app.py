@@ -21,16 +21,9 @@ class BillScanner(toga.App):
            margin=5,
        )
 
-       save_button = toga.Button(
-           "Save photo",
-           on_press=self.save_photo,
-           margin=5,
-       )
 
        main_box.add(self.photo)
        main_box.add(camera_button)
-       main_box.add(save_button)
-
 
        self.main_window = toga.MainWindow(title=self.formal_name)
        self.main_window.content = main_box
@@ -44,6 +37,10 @@ class BillScanner(toga.App):
            image = await self.camera.take_photo()
            if image:
                self.photo.image = image
+
+               data_dir = Path(__file__).parent / ".." / ".." / "data"
+               path = data_dir / "bill_photo.png"
+               self.photo.image.save(path)
        except NotImplementedError:
            await self.main_window.dialog(
                toga.InfoDialog(
@@ -52,6 +49,11 @@ class BillScanner(toga.App):
                )
            )
            self.photo.image = toga.Image(TEMPLATE_IMG_PATH)
+
+           if image:
+               data_dir = Path(__file__).parent / ".." / ".." / "data"
+               path = data_dir / "bill_photo.png"
+               self.photo.image.save(path)
        except PermissionError:
            await self.main_window.dialog(
                toga.InfoDialog(
@@ -59,10 +61,6 @@ class BillScanner(toga.App):
                    "You have not granted permission to take photos",
                )
            )
-   def save_photo(self, widget, **kwargs):
-       data_dir = Path(__file__).parent / ".." / ".." / "data"
-       path = data_dir / "bill_photo.png"
-       self.photo.image.save(path)
 
 
 def main():
