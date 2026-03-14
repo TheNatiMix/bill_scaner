@@ -5,7 +5,7 @@ bundle = "com.example"
 version = "0.0.1"
 url = "https://example.com/billscanner"
 license.file = "LICENSE"
-author = "kowalikov"
+author = "Marek Kowalik & Natan Jarzyński"
 author_email = "bambusy.team@gmail.com"
 
 [tool.briefcase.app.billscanner]
@@ -20,8 +20,8 @@ test_sources = [
     "tests",
 ]
 
-requires = [
-]
+requires = ["pytesseract", "Pillow" ]
+
 test_requires = [
     "pytest",
 ]
